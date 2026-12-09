@@ -11,10 +11,11 @@ mv deb-package/opt/kingsoft/wps-office .
 mv deb-package/usr/bin/{wps,wpp,et,wpspdf} wps-office/
 mv deb-package/usr/share/{icons,applications,mime} export/share/
 
-YEAR_SUFFIX=2019
+YEAR_SUFFIX=2023
 
-rename --no-overwrite "wps-office-" "${FLATPAK_ID}." export/share/{icons/hicolor/*/*,applications,mime/packages}/wps-office-*.*
+rename --no-overwrite "wps-office-" "${FLATPAK_ID}." export/share/{icons/hicolor/*/*,applications}/wps-office-*.*
 rename --no-overwrite "wps-office${YEAR_SUFFIX}-" "${FLATPAK_ID}." export/share/icons/hicolor/*/*/wps-office${YEAR_SUFFIX}-*.*
+mv export/share/mime/packages/custom-wps-office.xml "export/share/mime/packages/${FLATPAK_ID}.xml"
 
 for a in wps wpp et pdf prometheus; do
     desktop_file="export/share/applications/${FLATPAK_ID}.$a.desktop"
@@ -39,7 +40,7 @@ for a in wps wpp et pdf prometheus; do
         --set-key="X-Flatpak-RenamedFrom" --set-value="wps-office-$a.desktop;" \
         "$desktop_file"
 done
-sed -i "s/generic-icon name=\"wps-office-/icon name=\"${FLATPAK_ID}./g" "export/share/mime/packages/${FLATPAK_ID}".*.xml
+sed -i "s/generic-icon name=\"wps-office-/icon name=\"${FLATPAK_ID}./g" "export/share/mime/packages/${FLATPAK_ID}.xml"
 
 # Just use libstdc++.so.6 from the runtime; allows working with runtime 22.08+
 rm wps-office/office6/libstdc++.so.6

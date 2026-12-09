@@ -24,6 +24,7 @@
     <category>Office</category>
   </categories>
   <releases>
+    <release version="12.1.2.29182" date="2026-10-10"/>
     <release version="11.1.0.11723" date="2024-02-22"/>
     <release version="11.1.0.11719" date="2024-02-21"/>
     <release version="11.1.0.11698" date="2023-04-28"/>
